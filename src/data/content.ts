@@ -1,3 +1,5 @@
+import { lectureCopy } from "./lecture-copy";
+
 export type Language = "mr" | "en";
 
 type Course = {
@@ -146,6 +148,7 @@ export function getNavigation(lang: Language) {
   return [
     { label: nav[0], href: "/#home" },
     { label: nav[1], href: "/#courses" },
+    { label: lectureCopy[lang].nav, href: "/lectures" },
     { label: nav[2], href: getWhatsAppUrl(messages.study) },
     { label: nav[3], href: "/#live-classes" },
     { label: nav[4], href: getWhatsAppUrl(messages.practice) },

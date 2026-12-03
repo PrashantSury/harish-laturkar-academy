@@ -20,6 +20,18 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Lecture library
+
+Enable **YouTube Data API v3** in Google Cloud and add a server-side API key to `.env.local` before starting Next.js.
+
+```dotenv
+YOUTUBE_API_KEY=your_youtube_data_api_key
+# Optional academy WhatsApp group invite
+WHATSAPP_DOUBT_GROUP_URL=https://chat.whatsapp.com/yourInviteCode
+```
+
+Open `/lectures` for the latest 50 upload entries and the channel's playlists. YouTube data revalidates hourly. Watch pages surface direct HTTPS PDF links from the video description when available. Otherwise, the notes button opens a prefilled WhatsApp request. The group button requests an invite over WhatsApp when a group URL is absent.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
