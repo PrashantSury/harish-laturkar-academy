@@ -5,7 +5,7 @@
 }
 
 body {
-  @apply bg-slate-50 font-sans text-slate-900;
+  @apply bg-neutral-950 font-sans text-neutral-100;
 }
 
 html[lang="mr"] body {
@@ -17,35 +17,37 @@ html[lang="mr"] body {
 }
 
 :focus-visible {
-  outline: 2px solid #818cf8;
+  outline: 2px solid #fed7aa;
   outline-offset: 3px;
 }
 
 @utility shell {
-  width: min(100% - 2rem, 80rem);
+  width: min(100% - 2rem, 72rem);
   margin-inline: auto;
 
   @media (width >= 40rem) {
-    width: min(100% - 4rem, 80rem);
+    width: min(100% - 4rem, 72rem);
   }
 }
 
 @utility button {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-3.5 py-2.5 text-center text-sm leading-snug font-bold transition-colors;
+  @apply inline-flex min-h-11 items-center justify-center gap-2 px-3.5 py-2.5 text-center text-sm leading-snug font-bold transition-colors;
 
   > svg {
     flex-shrink: 0;
   }
 }
 
-@utility button-indigo {
-  @apply bg-indigo-700 text-white hover:bg-indigo-800;
+@utility button-primary {
+  @apply rounded-none rounded-tr-lg rounded-bl-lg bg-white text-neutral-950 hover:bg-neutral-200;
 }
 
-.hero-grid {
-  background-image:
-    linear-gradient(90deg, rgb(255 255 255 / 0.09) 1px, transparent 1px),
-    linear-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px);
-  background-size: 2rem 2rem;
-  mask-image: radial-gradient(ellipse at center, #000 15%, transparent 72%);
+@utility button-outline {
+  @apply rounded-none rounded-tl-lg rounded-br-lg border border-orange-50/25 text-neutral-100 hover:border-orange-50/55 hover:bg-white/5;
+}
+
+.academy-hero {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(130 91 57 / 0.23), transparent 68%),
+    radial-gradient(ellipse at 50% 20%, #181615, #0a0a0a 71%);
 }
