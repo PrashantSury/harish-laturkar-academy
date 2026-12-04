@@ -20,13 +20,13 @@ export default function LectureWatch({
   return (
     <div className="shell py-8 sm:py-12">
       <div className="mx-auto max-w-4xl">
-        <Link href="/lectures" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-orange-100 hover:underline">
+        <Link href="/lectures" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-highlight hover:underline">
           <ArrowLeft size={17} aria-hidden="true" />{copy.back}
         </Link>
         {lecture ? (
           <>
-            <h1 className="mt-3 mb-6 text-3xl font-semibold wrap-break-word text-neutral-50 sm:text-4xl">{lecture.title}</h1>
-            <div className="overflow-hidden rounded-xl border border-orange-50/15 bg-black">
+            <h1 className="mt-3 mb-6 text-3xl font-semibold wrap-break-word text-foreground sm:text-4xl">{lecture.title}</h1>
+            <div className="overflow-hidden rounded-xl border border-line bg-black">
               <iframe
                 title={lecture.title}
                 src={`https://www.youtube-nocookie.com/embed/${lecture.id}?rel=0&playsinline=1`}
@@ -36,9 +36,9 @@ export default function LectureWatch({
                 className="block aspect-video min-h-[200px] w-full"
               />
             </div>
-            <section aria-labelledby="lecture-resources" className="mt-5 rounded-xl border border-orange-50/15 bg-white/5 p-5 sm:p-7">
+            <section aria-labelledby="lecture-resources" className="mt-5 rounded-xl border border-line bg-tint p-5 sm:p-7">
               <h2 id="lecture-resources" className="text-2xl font-medium">{copy.resources}</h2>
-              <p className="mt-2 text-neutral-300">{copy.resourceCopy}</p>
+              <p className="mt-2 text-muted">{copy.resourceCopy}</p>
               <div className="mt-4 flex flex-wrap gap-3">
                 <a href={notesUrl ?? getWhatsAppUrl(copy.askNotes(lecture.title))} className="button button-primary">
                   <Download size={17} aria-hidden="true" />{notesUrl ? copy.notes : copy.notesRequest}
@@ -51,12 +51,12 @@ export default function LectureWatch({
             {lecture.description && (
               <section aria-labelledby="lecture-description" className="mt-8">
                 <h2 id="lecture-description" className="mb-3 text-2xl font-medium">{copy.about}</h2>
-                <p className="leading-relaxed wrap-break-word whitespace-pre-wrap text-neutral-300">{lecture.description}</p>
+                <p className="leading-relaxed wrap-break-word whitespace-pre-wrap text-muted">{lecture.description}</p>
               </section>
             )}
           </>
         ) : (
-          <p role="status" className="mt-4 rounded-xl border border-orange-50/15 p-5">{copy.unavailable}</p>
+          <p role="status" className="mt-4 rounded-xl border border-line p-5">{copy.unavailable}</p>
         )}
       </div>
     </div>

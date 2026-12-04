@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Automated browser tests
+/.next-e2e/
+/test-results/
+/playwright-report/

@@ -1,5 +1,5 @@
 export type Exam = "nmms" | "seventh" | "fourth";
-export type Subject = "math" | "mat" | "science";
+export type Subject = "math" | "mat" | "science" | "social" | "marathi" | "english";
 
 export type Lecture = {
   id: string;
@@ -31,7 +31,10 @@ const exams: Record<Exam, RegExp> = {
 const subjects: Record<Subject, RegExp> = {
   math: /\bmath(?:s|ematics)?\b|गणित|अंकगणित/u,
   mat: /\bmat\b|\bmental ability\b|\breasoning\b|बुद्धिमत्ता|बुध्दिमत्ता|बौद्धिक|तर्कशक्ती/u,
-  science: /\bscience\b|विज्ञान/u,
+  science: /(?<!social )\bscience\b|विज्ञान/u,
+  social: /\bsocial sciences?\b|\b(?:history|civics|geography)\b|सामाजिक शास्त्र|इतिहास|नागरिकशास्त्र|भूगोल/u,
+  marathi: /\bmarathi\b(?!\s+(?:medium|language\s+medium))|मराठी(?!\s*माध्यम)/u,
+  english: /\benglish\b(?!\s+(?:medium|language\s+medium))|इंग्रजी(?!\s*माध्यम)/u,
 };
 
 function classify<T extends string>(patterns: Record<T, RegExp>, title: string, description: string): T[] {
@@ -44,4 +47,10 @@ export function classifyLecture(title: string, description: string) {
   const heading = normalizeLectureText(title);
   const details = normalizeLectureText(description);
   return { exams: classify(exams, heading, details), subjects: classify(subjects, heading, details) };
+}
+export function getLectureFilters(exam: string | null, subject: string | null) {
+  return {
+    exam: (Object.keys(exams) as Exam[]).find((key) => key === exam) ?? "all",
+    subject: (Object.keys(subjects) as Subject[]).find((key) => key === subject) ?? "all",
+  } as const;
 }

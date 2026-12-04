@@ -4,8 +4,8 @@ import { startTransition, useActionState, useEffect, useRef, useState, type Reac
 import { addQuiz, saveBatch, signIn, uploadPdf } from "@/app/admin/actions";
 import { examCategories, examLabels, MAX_DURATION_MINUTES, MAX_QUESTIONS, type ExamCategory, type LiveBatch } from "@/data/academy-resources";
 
-const inputClass = "mt-1 min-h-11 w-full rounded-lg border border-white/20 bg-neutral-950 px-3 py-2 text-neutral-100";
-const labelClass = "block min-w-0 text-sm font-medium text-neutral-200";
+const inputClass = "mt-1 min-h-11 w-full rounded-lg border border-line bg-panel px-3 py-2 text-foreground";
+const labelClass = "block min-w-0 text-sm font-medium text-foreground";
 type Result = { status: "idle" | "success" | "error"; message: string };
 type Action = (state: Result, data: FormData) => Promise<Result>;
 
@@ -39,7 +39,7 @@ function AdminForm({
     }}>
       <fieldset disabled={pending} className="min-w-0 space-y-4">{children}</fieldset>
       <button type="submit" disabled={pending} className="button button-primary disabled:opacity-50">{pending ? "Saving…" : submit}</button>
-      {result.message && <p role={result.status === "error" ? "alert" : "status"} className={result.status === "error" ? "text-sm text-red-200" : "text-sm text-emerald-200"}>{result.message}</p>}
+      {result.message && <p role={result.status === "error" ? "alert" : "status"} className={result.status === "error" ? "text-sm text-error" : "text-sm text-success"}>{result.message}</p>}
     </form>
   );
 }
@@ -103,7 +103,7 @@ export function QuizEditor() {
         <label className={labelClass}>Time limit (minutes)<input className={inputClass} type="number" name="minutes" min={1} max={MAX_DURATION_MINUTES} defaultValue={10} required /></label>
       </div>
       {Array.from({ length: count }, (_, index) => (
-        <fieldset key={index} className="space-y-3 rounded-xl border border-orange-50/15 p-3 sm:p-4">
+        <fieldset key={index} className="space-y-3 rounded-xl border border-line p-3 sm:p-4">
           <legend className="px-2 font-semibold">Question {index + 1}</legend>
           <BilingualFields name={`prompt-${index}`} label="Question" limit={1000} multiline />
           {Array.from({ length: 4 }, (_, option) => (

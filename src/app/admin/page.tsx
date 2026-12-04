@@ -6,7 +6,7 @@ import { signOut } from "./actions";
 
 export const metadata: Metadata = { title: "Teacher Dashboard | Harish Laturkar Academy", robots: { index: false } };
 
-const panel = "rounded-xl border border-orange-50/15 bg-white/[0.025] p-5 sm:p-6";
+const panel = "rounded-xl border border-line bg-card p-5 sm:p-6";
 
 export default async function AdminPage() {
   const client = await requireTeacher();
@@ -28,14 +28,14 @@ export default async function AdminPage() {
           </section>
           <section aria-labelledby="live-batches-admin" className={panel}>
             <h2 id="live-batches-admin" className="mb-4 text-2xl font-medium">Manage live batches</h2>
-            {error && <p role="alert" className="mb-4 text-sm text-red-200">Live batches could not be loaded.</p>}
+            {error && <p role="alert" className="mb-4 text-sm text-error">Live batches could not be loaded.</p>}
             {batches.map((batch) => (
-              <details key={batch.id} className="mb-3 rounded-lg border border-white/15 p-3">
+              <details key={batch.id} className="mb-3 rounded-lg border border-line p-3">
                 <summary className="cursor-pointer font-semibold">{batch.batch_name} · {batch.is_active ? "Active" : "Inactive"}</summary>
                 <div className="mt-4"><BatchEditor batch={batch} /></div>
               </details>
             ))}
-            <details className="rounded-lg border border-white/15 p-3" open={!batches.length}>
+            <details className="rounded-lg border border-line p-3" open={!batches.length}>
               <summary className="cursor-pointer font-semibold">Add a batch</summary>
               <div className="mt-4"><BatchEditor /></div>
             </details>

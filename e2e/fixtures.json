@@ -1,0 +1,102 @@
+{
+  "video": {
+    "id": "aaaaaaaaaaa",
+    "title": "NMMS Fractions · गणित",
+    "description": "Learn fractions. Notes: https://academy.example.test/fractions.pdf"
+  },
+  "materials": [
+    {
+      "id": "material-one",
+      "title": "Class 4 question paper",
+      "exam_category": "class-4",
+      "subject": "Math",
+      "file_url": "https://academy.example.test/paper.pdf",
+      "created_at": "2026-01-02"
+    },
+    {
+      "id": "material-two",
+      "title": "NMMS answer key",
+      "exam_category": "nmms",
+      "subject": "Math",
+      "file_url": "https://academy.example.test/answers.pdf",
+      "created_at": "2026-01-01"
+    }
+  ],
+  "quiz": {
+    "id": "quiz-one",
+    "title": "NMMS sample quiz",
+    "exam_category": "nmms",
+    "questions_json": {
+      "duration_minutes": 1,
+      "questions": [
+        {
+          "prompt": {
+            "mr": "२ + २ किती?",
+            "en": "What is 2 + 2?"
+          },
+          "options": [
+            {
+              "mr": "3",
+              "en": "3"
+            },
+            {
+              "mr": "4",
+              "en": "4"
+            },
+            {
+              "mr": "5",
+              "en": "5"
+            },
+            {
+              "mr": "6",
+              "en": "6"
+            }
+          ],
+          "correct_index": 1,
+          "explanation": {
+            "mr": "दोन अधिक दोन म्हणजे चार.",
+            "en": "Two plus two is four."
+          }
+        },
+        {
+          "prompt": {
+            "mr": "२ × ३ किती?",
+            "en": "What is 2 × 3?"
+          },
+          "options": [
+            {
+              "mr": "4",
+              "en": "4"
+            },
+            {
+              "mr": "5",
+              "en": "5"
+            },
+            {
+              "mr": "6",
+              "en": "6"
+            },
+            {
+              "mr": "7",
+              "en": "7"
+            }
+          ],
+          "correct_index": 2,
+          "explanation": {
+            "mr": "दोन गुणिले तीन म्हणजे सहा.",
+            "en": "Two times three is six."
+          }
+        }
+      ]
+    }
+  },
+  "batch": {
+    "id": "11111111-2222-4333-8444-555555555555",
+    "batch_name": "NMMS weekend batch",
+    "target_exam": "nmms",
+    "timing": "Sunday 10 AM IST",
+    "fee": 500,
+    "syllabus_mr": "गणित व बुद्धिमत्ता",
+    "syllabus_en": "Math and reasoning"
+  }
+}

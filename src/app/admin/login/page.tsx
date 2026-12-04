@@ -14,9 +14,9 @@ export default async function AdminLoginPage() {
 
   return (
     <div className="shell py-12">
-      <section className="mx-auto max-w-md rounded-xl border border-orange-50/15 bg-white/[0.025] p-6">
+      <section className="mx-auto max-w-md rounded-xl border border-line bg-card p-6">
         <h1 className="mb-5 text-3xl font-semibold">Teacher sign-in</h1>
-        {client ? <TeacherLoginForm /> : <p role="status" className="text-neutral-300">Configure Supabase to enable teacher sign-in.</p>}
+        {client ? <TeacherLoginForm /> : <p role="status" className="text-muted">Configure Supabase to enable teacher sign-in.</p>}
       </section>
     </div>
   );

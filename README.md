@@ -61,6 +61,19 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## Automated tests
+
+```sh
+npm run lint
+npx tsc --noEmit
+npm test
+npm run build
+npx playwright install chromium
+npx playwright test
+```
+
+Playwright builds into `.next-e2e` and runs a separate production server on port 3125. The suite supplies fake YouTube and Supabase responses to the server and intercepts browser requests for the video player and enrollment handoff. It uses no real API credentials and sends no WhatsApp messages.
+
 ## Live classes and deployment
 
 Apply `supabase/migrations/202612030002_live_enrollment.sql` after the study tools migration. In the teacher dashboard, enter each batch's timing and Marathi and English syllabus coverage and mark it active to make it appear on `/live-classes`. Enrollment requests are saved in `student_leads` before the student is sent to WhatsApp.

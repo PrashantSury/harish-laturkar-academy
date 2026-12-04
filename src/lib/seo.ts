@@ -26,6 +26,10 @@ export const publicPages = {
     title: "NMMS Maharashtra & MSCE Scholarship Practice Tests",
     description: "Practise for NMMS Maharashtra and MSCE Scholarship with timed bilingual MCQs and instant explanations. मराठी व इंग्रजी सराव परीक्षा.",
   },
+  "/syllabus": {
+    title: "2026–27 NMMS & MSCE Scholarship Syllabus and Exam Pattern",
+    description: "Review the Maharashtra NMMS Class 8 and MSCE Class 4 and 7 paper patterns and subject checklists. मराठीतून २०२६–२७ शिष्यवृत्ती अभ्यासक्रम व परीक्षा पद्धती.",
+  },
   "/live-classes": {
     title: "Live Zoom Classes for NMMS Maharashtra & MSCE Scholarship",
     description: "See the Zoom batch schedule and syllabus from Harish Shinde Laturkar. NMMS महाराष्ट्र आणि MSCE शिष्यवृत्तीच्या लाईव्ह वर्गांसाठी प्रवेशाची विनंती करा.",

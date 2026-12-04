@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { pageMetadata, publicPages } from "@/lib/seo";
+import { themeKey } from "@/data/theme";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -18,7 +19,10 @@ export const metadata: Metadata = pageMetadata("/", publicPages["/"]);
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="mr" className={`${inter.variable} ${devanagari.variable}`}>
+    <html lang="mr" suppressHydrationWarning className={`${inter.variable} ${devanagari.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `try { if (localStorage.getItem(${JSON.stringify(themeKey)}) === "light") document.documentElement.dataset.theme = "light"; } catch {}` }} />
+      </head>
       <body className="flex min-h-screen flex-col antialiased">
         <LanguageProvider>
           <Navbar />

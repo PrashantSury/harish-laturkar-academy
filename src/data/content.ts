@@ -26,6 +26,8 @@ type AcademyContent = {
   watchFree: string;
   stats: [string, string, string, string];
   coursesTitle: string;
+  syllabus: string;
+  viewSyllabus: string;
   coursesIntro: string;
   courses: [Course, Course, Course, Course];
   subjects: [string, string, string, string];
@@ -73,6 +75,8 @@ export const content: Record<Language, AcademyContent> = {
     watchFree: "मोफत व्याख्याने पाहा",
     stats: ["५००+ मोफत व्हिडिओ व्याख्याने", "गणित व MAT च्या युक्त्या", "दररोज Zoom लाईव्ह वर्ग", "मागील प्रश्नपत्रिकांचे मोफत PDF"],
     coursesTitle: "अभ्यासक्रम निवडा",
+    syllabus: "अभ्यासक्रम (Syllabus)",
+    viewSyllabus: "सविस्तर अभ्यासक्रम पाहा",
     coursesIntro: "इयत्ता आणि परीक्षेनुसार तयारी सुरू करा.",
     courses: [
       { badge: "इयत्ता ८ वी", title: "NMMS परीक्षा", description: "MAT मधील तर्कशक्ती आणि SAT मधील गणित, विज्ञान व सामाजिक शास्त्राचा सराव.", subjects: [0, 1, 2, 3] },
@@ -113,6 +117,8 @@ export const content: Record<Language, AcademyContent> = {
     watchFree: "Watch Free Lectures",
     stats: ["500+ Free Video Lectures", "Math & MAT Tricks", "Daily Zoom Live Classes", "Free PYQ PDFs"],
     coursesTitle: "Explore courses",
+    syllabus: "Syllabus",
+    viewSyllabus: "View Detailed Syllabus",
     coursesIntro: "Choose your class or exam to start preparing.",
     courses: [
       { badge: "Class 8", title: "NMMS Exam – Class 8", description: "Practise MAT reasoning and prepare for SAT mathematics, science, and social science.", subjects: [0, 1, 2, 3] },
@@ -143,6 +149,7 @@ export function getNavigation(lang: Language) {
   return [
     { label: nav[0], href: "/#home" },
     { label: nav[1], href: "/#courses" },
+    { label: content[lang].syllabus, href: "/syllabus" },
     { label: lectureCopy[lang].nav, href: "/lectures" },
     { label: nav[2], href: "/study-material" },
     { label: nav[3], href: "/live-classes" },

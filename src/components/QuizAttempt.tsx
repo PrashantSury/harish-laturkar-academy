@@ -52,29 +52,29 @@ export default function QuizAttempt({ quiz, deadline, onExit }: { quiz: Quiz; de
         <h1 className="mb-6 text-3xl font-semibold wrap-break-word">{quiz.title}</h1>
         {finished ? (
           <section aria-labelledby="quiz-results">
-            <div className="rounded-xl border border-orange-50/20 bg-white/5 p-5 sm:p-7">
+            <div className="rounded-xl border border-line bg-tint p-5 sm:p-7">
               <h2 id="quiz-results" ref={resultHeading} tabIndex={-1} className="text-2xl font-semibold">{copy.result}</h2>
-              <p className="mt-3 text-xl text-orange-100">{copy.score(calculateScore(questions, answers), questions.length)}</p>
-              {finished === "expired" && <p className="mt-2 text-neutral-300">{copy.expired}</p>}
+              <p className="mt-3 text-xl text-highlight">{copy.score(calculateScore(questions, answers), questions.length)}</p>
+              {finished === "expired" && <p className="mt-2 text-muted">{copy.expired}</p>}
               <button type="button" onClick={onExit} className="button button-outline mt-4">{copy.back}</button>
             </div>
             <h3 className="mt-7 mb-3 text-xl font-semibold">{copy.review}</h3>
             <ol className="grid gap-3">
               {questions.map((item, position) => (
-                <li key={position} className="rounded-xl border border-orange-50/15 p-5">
+                <li key={position} className="rounded-xl border border-line p-5">
                   <h4 className="font-semibold">{position + 1}. {item.prompt[lang]}</h4>
-                  <p className="mt-2 text-sm text-neutral-300">{copy.yourAnswer} · {item.options[answers[position]]?.[lang] ?? copy.noAnswer}</p>
-                  <p className="mt-1 text-sm font-semibold text-emerald-200">{copy.correct} · {item.options[item.correct_index][lang]}</p>
-                  <p className="mt-3 leading-relaxed whitespace-pre-wrap text-neutral-200">{item.explanation[lang]}</p>
+                  <p className="mt-2 text-sm text-muted">{copy.yourAnswer} · {item.options[answers[position]]?.[lang] ?? copy.noAnswer}</p>
+                  <p className="mt-1 text-sm font-semibold text-success">{copy.correct} · {item.options[item.correct_index][lang]}</p>
+                  <p className="mt-3 leading-relaxed whitespace-pre-wrap text-foreground">{item.explanation[lang]}</p>
                 </li>
               ))}
             </ol>
           </section>
         ) : (
-          <section className="rounded-xl border border-orange-50/15 bg-white/[0.025] p-4 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-neutral-300">
+          <section className="rounded-xl border border-line bg-card p-4 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
               <p aria-live="polite">{copy.answered(Object.keys(answers).length, questions.length)}</p>
-              <span className="inline-flex items-center gap-2 rounded-lg border border-orange-50/20 px-3 py-2 text-orange-100">
+              <span className="inline-flex items-center gap-2 rounded-lg border border-line px-3 py-2 text-highlight">
                 <Clock3 size={17} aria-hidden="true" />
                 {copy.time} <span role="timer" className="font-semibold tabular-nums">{timer}</span>
               </span>
@@ -85,13 +85,13 @@ export default function QuizAttempt({ quiz, deadline, onExit }: { quiz: Quiz; de
             }}>
               <fieldset className="mt-6">
                 <legend className="mb-4 text-lg font-semibold">
-                  <span className="mb-2 block text-sm font-medium text-neutral-400">{copy.progress(index + 1, questions.length)}</span>
+                  <span className="mb-2 block text-sm font-medium text-muted">{copy.progress(index + 1, questions.length)}</span>
                   {question.prompt[lang]}
                 </legend>
                 <div className="grid gap-2">
                   {question.options.map((option, position) => (
-                    <label key={position} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-white/15 p-3 has-checked:border-orange-100/45 has-checked:bg-white/5">
-                      <input type="radio" name="answer" checked={answers[index] === position} onChange={() => choose(position, Date.now())} className="size-4 shrink-0 accent-orange-200" />
+                    <label key={position} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-line p-3 has-checked:border-highlight/55 has-checked:bg-tint">
+                      <input type="radio" name="answer" checked={answers[index] === position} onChange={() => choose(position, Date.now())} className="size-4 shrink-0 accent-highlight" />
                       <span className="wrap-break-word">{option[lang]}</span>
                     </label>
                   ))}
