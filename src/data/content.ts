@@ -41,8 +41,6 @@ type AcademyContent = {
     general: string;
     live: string;
     parents: string;
-    study: string;
-    practice: string;
     course: (title: string) => string;
   };
 };
@@ -51,8 +49,9 @@ export const youtubeUrl = "https://www.youtube.com/@harishshindelaturkar";
 export const youtubeHandle = "@harishshindelaturkar";
 export const phoneDisplay = "7666632210";
 
-export function getWhatsAppUrl(message: string): string {
-  const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "917666632210";
+export const ACADEMY_WHATSAPP_NUMBER = "917666632210";
+
+export function getWhatsAppUrl(message: string, number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || ACADEMY_WHATSAPP_NUMBER): string {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
@@ -94,8 +93,6 @@ export const content: Record<Language, AcademyContent> = {
       general: "नमस्कार, मला हरीश लातूरकर अकॅडमीच्या अभ्यासक्रमांची माहिती हवी आहे.",
       live: "नमस्कार, मला Zoom लाईव्ह बॅचच्या वेळा आणि प्रवेशाची माहिती हवी आहे.",
       parents: "नमस्कार, माझ्या मुलासाठी बॅचच्या वेळा आणि मोफत प्रात्यक्षिक वर्गाची माहिती हवी आहे.",
-      study: "नमस्कार, मला अभ्यास साहित्य आणि मागील प्रश्नपत्रिकांचे PDF हवे आहेत.",
-      practice: "नमस्कार, मला सराव परीक्षांची माहिती हवी आहे.",
       course: (title) => `नमस्कार, मला ${title} या अभ्यासक्रमाची माहिती हवी आहे.`,
     },
   },
@@ -136,21 +133,19 @@ export const content: Record<Language, AcademyContent> = {
       general: "Hello, I’d like to learn about the courses at Harish Laturkar Academy.",
       live: "Hello, I’d like to know the Zoom live batch timings and how to join.",
       parents: "Hello, I’d like to ask about batch timings and a free demo class for my child.",
-      study: "Hello, I’d like information about study materials and previous-year question paper PDFs.",
-      practice: "Hello, I’d like information about practice tests.",
       course: (title) => `Hello, I’d like to learn more about the ${title} course.`,
     },
   },
 };
 
 export function getNavigation(lang: Language) {
-  const { nav, messages } = content[lang];
+  const { nav } = content[lang];
   return [
     { label: nav[0], href: "/#home" },
     { label: nav[1], href: "/#courses" },
     { label: lectureCopy[lang].nav, href: "/lectures" },
-    { label: nav[2], href: getWhatsAppUrl(messages.study) },
-    { label: nav[3], href: "/#live-classes" },
-    { label: nav[4], href: getWhatsAppUrl(messages.practice) },
+    { label: nav[2], href: "/study-material" },
+    { label: nav[3], href: "/live-classes" },
+    { label: nav[4], href: "/online-test" },
   ];
 }

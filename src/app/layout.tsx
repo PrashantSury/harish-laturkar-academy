@@ -4,7 +4,7 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { LanguageProvider } from "@/context/LanguageContext";
-import { content } from "@/data/content";
+import { pageMetadata, publicPages } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -14,10 +14,7 @@ const devanagari = Noto_Sans_Devanagari({
   variable: "--font-devanagari",
 });
 
-export const metadata: Metadata = {
-  title: content.mr.brand,
-  description: content.mr.tagline,
-};
+export const metadata: Metadata = pageMetadata("/", publicPages["/"]);
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

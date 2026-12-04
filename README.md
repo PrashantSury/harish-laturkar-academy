@@ -16,9 +16,7 @@ bun dev
 
 Open [http://localhost:3011](http://localhost:3011) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The homepage is in `src/app/page.tsx`.
 
 ## Lecture library
 
@@ -32,6 +30,28 @@ WHATSAPP_DOUBT_GROUP_URL=https://chat.whatsapp.com/yourInviteCode
 
 Open `/lectures` for the latest 50 upload entries and the channel's playlists. YouTube data revalidates hourly. Watch pages surface direct HTTPS PDF links from the video description when available. Otherwise, the notes button opens a prefilled WhatsApp request. The group button requests an invite over WhatsApp when a group URL is absent.
 
+## Supabase study tools
+
+1. Run `supabase/migrations/202612030001_academy.sql` in your Supabase SQL Editor or apply it with the Supabase CLI to a linked project. It creates the three tables, their row-level policies, and a PDF-only `study-materials` bucket.
+2. Add the project settings to `.env.local` and restart Next.js. The legacy `NEXT_PUBLIC_SUPABASE_ANON_KEY` can be used in place of the publishable key.
+
+   ```dotenv
+   NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_publishable_key
+   ```
+
+3. Create the teacher in **Authentication → Users** with a confirmed email and a password. In the SQL Editor, grant the role to that user's UUID and sign in again to obtain updated claims.
+
+   ```sql
+   update auth.users
+   set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role":"teacher"}'::jsonb
+   where id = 'replace-with-the-teacher-user-uuid'::uuid;
+   ```
+
+Use `/admin` to upload public PDFs up to 4 MiB, publish bilingual quizzes and maintain Zoom batch details. Students use `/study-material` and `/online-test` without accounts. Practice quizzes expose answer keys with their public quiz data for instant scoring. Zoom details are protected by teacher-only database policies.
+
+The quiz editor saves `questions_json` as an object with `duration_minutes` and a `questions` array. Each question has `prompt`, four `options`, a zero-based `correct_index`, and an `explanation`. Prompts, options, and explanations each use `{ "mr": "...", "en": "..." }`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
@@ -41,8 +61,8 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Live classes and deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Apply `supabase/migrations/202612030002_live_enrollment.sql` after the study tools migration. In the teacher dashboard, enter each batch's timing and Marathi and English syllabus coverage and mark it active to make it appear on `/live-classes`. Enrollment requests are saved in `student_leads` before the student is sent to WhatsApp.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See the [deployment checklist](DEPLOYMENT.md) for GitHub, environment variables, a Vercel custom domain, and release verification.

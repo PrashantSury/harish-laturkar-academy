@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import { cache } from "react";
+import { pageMetadata, publicPages } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import LectureWatch from "@/components/LectureWatch";
 import { getLecture, hasYouTubeKey, isVideoId } from "@/lib/youtube";
@@ -33,19 +36,39 @@ function getDoubtGroupUrl(): string | undefined {
   }
 }
 
-export default async function WatchPage({ params }: { params: Promise<{ videoId: string }> }) {
-  const { videoId } = await params;
-  if (!isVideoId(videoId)) notFound();
-  if (!hasYouTubeKey()) return <LectureWatch />;
-
-  let lecture;
+const loadLecture = cache(async (videoId: string) => {
+  if (!isVideoId(videoId)) return null;
+  if (!hasYouTubeKey()) return undefined;
   try {
-    lecture = await getLecture(videoId);
+    return await getLecture(videoId);
   } catch (error) {
     console.error("Lecture unavailable:", error);
-    return <LectureWatch />;
+    return undefined;
   }
-  if (!lecture) notFound();
+});
+
+type WatchPageProps = { params: Promise<{ videoId: string }> };
+
+export async function generateMetadata({ params }: WatchPageProps): Promise<Metadata> {
+  const { videoId } = await params;
+  const lecture = await loadLecture(videoId);
+  if (!lecture) return {
+    title: publicPages["/lectures"].title,
+    robots: { index: false, follow: false },
+  };
+
+  return pageMetadata(`/lectures/${videoId}`, {
+    title: lecture.title,
+    description: Array.from(lecture.description.replace(/\s+/gu, " ").trim()).slice(0, 155).join("") || publicPages["/lectures"].description,
+    image: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+  });
+}
+
+export default async function WatchPage({ params }: WatchPageProps) {
+  const { videoId } = await params;
+  const lecture = await loadLecture(videoId);
+  if (lecture === null) notFound();
+  if (!lecture) return <LectureWatch />;
 
   return <LectureWatch lecture={lecture} notesUrl={findPdf(lecture.description)} groupUrl={getDoubtGroupUrl()} />;
 }

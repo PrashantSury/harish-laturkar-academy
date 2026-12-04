@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
+import { pageMetadata, publicPages } from "@/lib/seo";
 import LectureLibrary from "@/components/LectureLibrary";
-import { lectureCopy } from "@/data/lecture-copy";
 import { getLatestLectures, getLecturePlaylists, hasYouTubeKey } from "@/lib/youtube";
 
-export const metadata: Metadata = {
-  title: `${lectureCopy.en.title} | Harish Laturkar Academy`,
-  description: lectureCopy.en.intro,
-};
+export const metadata: Metadata = pageMetadata("/lectures", publicPages["/lectures"]);
 
 export const revalidate = 3600;
 
