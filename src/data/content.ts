@@ -150,6 +150,7 @@ export function getNavigation(lang: Language) {
     { label: nav[0], href: "/#home" },
     { label: nav[1], href: "/#courses" },
     { label: content[lang].syllabus, href: "/syllabus" },
+    { label: lang === "mr" ? "मागील प्रश्नपत्रिका (PYQ)" : "2024–25 Papers", href: "/pyq" },
     { label: lectureCopy[lang].nav, href: "/lectures" },
     { label: nav[2], href: "/study-material" },
     { label: nav[3], href: "/live-classes" },

@@ -9,7 +9,7 @@ function youtube(url) {
     case "channels":
       return Response.json({ items: [{ contentDetails: { relatedPlaylists: { uploads: "UUacademy" } } }] });
     case "playlistItems":
-      return Response.json({ items: [{ contentDetails: { videoId: fixture.video.id } }] });
+      return Response.json({ items: [{ id: "episode-one", contentDetails: { videoId: fixture.video.id }, snippet: { title: fixture.video.title, resourceId: { videoId: fixture.video.id } } }] });
     case "videos":
       return Response.json({ items: url.searchParams.get("id") === fixture.video.id ? [{
         id: fixture.video.id,
@@ -27,6 +27,13 @@ async function supabase(url, input, init) {
   switch (url.pathname) {
     case "/rest/v1/study_materials":
       return Response.json(fixture.materials);
+    case "/rest/v1/pyq_papers": {
+      const paper = { id: "11111111-2222-4333-8444-555555555555", exam_class: "nmms", exam_year: 2025,
+        paper_number: "Paper 1 (MAT / Marathi-Math)", title_en: "NMMS practice paper", title_mr: "NMMS सराव पेपर",
+        duration_minutes: 90, total_marks: 90, question_pdf_url: null, answer_key_pdf_url: null,
+        questions_json: fixture.quiz.questions_json.questions };
+      return Response.json(url.searchParams.has("id") ? paper : [paper]);
+    }
     case "/rest/v1/quizzes":
       return Response.json([fixture.quiz]);
     case "/rest/v1/rpc/list_active_live_batches":

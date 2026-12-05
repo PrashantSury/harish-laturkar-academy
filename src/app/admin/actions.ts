@@ -7,10 +7,10 @@ import { isExamCategory, isQuizContent, MAX_QUESTIONS, PDF_LIMIT_BYTES } from "@
 import { PDF_BUCKET } from "@/lib/supabase/config";
 import { createAdminClient, requireTeacher } from "@/lib/supabase/server";
 
-type ActionResult = { status: "idle" | "success" | "error"; message: string };
+type ActionResult = { status: "idle" | "success" | "error"; message: string; messageMr?: string };
 
-function feedback(status: "success" | "error", message: string): ActionResult {
-  return { status, message };
+function feedback(status: "success" | "error", message: string, messageMr?: string): ActionResult {
+  return messageMr ? { status, message, messageMr } : { status, message };
 }
 
 function text(form: FormData, key: string) {
@@ -138,4 +138,55 @@ export async function saveBatch(_previous: ActionResult, form: FormData): Promis
   revalidatePath("/admin");
   revalidatePath("/live-classes");
   return feedback("success", id ? "Batch updated." : "Batch created.");
+}
+export async function attachPaperPdfs(_previous: ActionResult, form: FormData): Promise<ActionResult> {
+  const client = await requireTeacher();
+  const id = text(form, "paperId");
+  if (!/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(id)) {
+    return feedback("error", "Select a question paper.", "एक प्रश्नपत्रिका निवडा.");
+  }
+
+  const slots = ["question_pdf_url", "answer_key_pdf_url"] as const;
+  const files = slots.flatMap((slot) => {
+    const file = form.get(slot);
+    return file instanceof File && file.name ? [{ slot, file }] : [];
+  });
+  if (!files.length || files.reduce((bytes, { file }) => bytes + file.size, 0) > PDF_LIMIT_BYTES) {
+    return feedback("error", "Choose one or two PDFs with a combined size of up to 4 MB.", "एकूण ४ MB पर्यंत एक किंवा दोन PDF निवडा.");
+  }
+  for (const { file } of files) {
+    if (await file.slice(0, 5).text() !== "%PDF-") return feedback("error", "Each file must be a PDF.", "प्रत्येक फाइल PDF असावी.");
+  }
+
+  const { data: paper } = await client.from("pyq_papers").select("id").eq("id", id).maybeSingle();
+  if (!paper) return feedback("error", "This paper is unavailable.", "ही प्रश्नपत्रिका उपलब्ध नाही.");
+
+  const bucket = client.storage.from(PDF_BUCKET);
+  const uploads: { slot: typeof slots[number]; path: string; url: string }[] = [];
+  for (const { slot, file } of files) {
+    const path = `pyq/${id}/${randomUUID()}.pdf`;
+    const { error } = await bucket.upload(path, file, { contentType: "application/pdf", upsert: false });
+    if (error) {
+      if (uploads.length) await bucket.remove(uploads.map((upload) => upload.path));
+      return feedback("error", "Could not upload the PDFs.", "PDF अपलोड करता आले नाहीत.");
+    }
+    const filename = slot === "question_pdf_url" ? "Question_Paper.pdf" : "Answer_Key.pdf";
+    const { data } = bucket.getPublicUrl(path, { download: filename });
+    uploads.push({ slot, path, url: data.publicUrl });
+  }
+
+  const changes = Object.fromEntries(uploads.map(({ slot, url }) => [slot, url]));
+  const { error } = await client.from("pyq_papers").update(changes).eq("id", id).select("id").single();
+  if (error) {
+    const check = await client.from("pyq_papers").select("question_pdf_url,answer_key_pdf_url").eq("id", id).maybeSingle();
+    if (check.error) return feedback("error", "Could not verify the PDF attachments. Refresh and check before retrying.", "PDF जोडले का ते तपासता आले नाही. पुन्हा प्रयत्न करण्यापूर्वी पान रीफ्रेश करा.");
+    const unused = uploads.filter(({ slot, url }) => check.data?.[slot] !== url);
+    if (unused.length) {
+      await bucket.remove(unused.map(({ path }) => path));
+      return feedback("error", "Could not attach the PDFs to the paper.", "प्रश्नपत्रिकेला PDF जोडता आले नाहीत.");
+    }
+  }
+  revalidatePath("/pyq");
+  revalidatePath(`/pyq/${id}/solve`);
+  return feedback("success", "The PDF attachments were saved.", "PDF जतन झाले.");
 }

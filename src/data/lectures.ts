@@ -14,6 +14,8 @@ export type LecturePlaylist = {
   id: string;
   title: string;
   videoCount: number;
+  description?: string;
+  thumbnail?: string;
 };
 
 const numbers = "०१२३४५६७८९";

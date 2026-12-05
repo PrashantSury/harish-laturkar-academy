@@ -9,6 +9,9 @@ import { syllabusIds } from "@/data/syllabus";
 import { useLanguage } from "@/context/LanguageContext";
 import { getWhatsAppUrl, youtubeUrl } from "@/data/content";
 
+const playlistClass = ["nmms", "7th", "4th-5th", "foundation-all"] as const;
+const pyqClass = ["nmms", "7th", "4th-5th", ""] as const;
+
 const stats = [
   { icon: Play, tone: "bg-tint text-highlight" },
   { icon: Brain, tone: "bg-tint text-purple" },
@@ -24,7 +27,7 @@ const courseStyles = [
 ];
 
 export default function HomePage() {
-  const { copy } = useLanguage();
+  const { copy, lang } = useLanguage();
 
   return (
     <>
@@ -85,6 +88,8 @@ export default function HomePage() {
                     <MessageCircle size={17} aria-hidden="true" />{copy.enquire}
                   </a>
                   <Link href={`/syllabus?exam=${syllabusIds[index]}`} className="button button-outline">{copy.viewSyllabus}</Link>
+                  <Link href={`/pyq?class=${pyqClass[index]}`} className="button button-outline">{lang === "mr" ? "मागील प्रश्नपत्रिका" : "2024–25 Papers"}</Link>
+                  <Link href={`/lectures?class=${playlistClass[index]}#playlists`} className="button button-outline">{lang === "mr" ? "इयत्तेनुसार प्लेलिस्ट" : "Class playlists"}</Link>
                   <a href={youtubeUrl} className="button button-outline">
                     <Play size={16} aria-hidden="true" />{copy.watch}
                   </a>

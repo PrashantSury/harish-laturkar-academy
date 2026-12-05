@@ -61,6 +61,12 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## Playlists and previous year papers
+
+The Lectures page groups channel playlists by class and subject. It uses the seeded playlist links if YouTube is unavailable. The embedded YouTube playlist menu remains available in that mode even when episode metadata and counts cannot be loaded.
+
+Apply `supabase/migrations/20261205_pyq_papers.sql` after the academy migrations. It adds 16 sample papers to `/pyq`. The teacher can attach official PDFs in the admin dashboard. A paper without an uploaded PDF opens a printable bilingual practice sheet that can be saved as PDF from the browser.
+
 ## Automated tests
 
 ```sh

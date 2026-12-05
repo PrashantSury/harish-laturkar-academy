@@ -139,3 +139,14 @@ html[lang="mr"] body {
     break-after: avoid;
   }
 }
+
+@media print {
+  @page pyq { size: A4; margin: 14mm; }
+  body:has(.pyq-print) > :is(header, footer, a.fixed) { display: none; }
+  body:has(.pyq-print), .pyq-print, .pyq-print * {
+    background: white !important;
+    color: black !important;
+    border-color: #ccc !important;
+  }
+  .pyq-print { page: pyq; width: 100%; padding: 0; }
+}

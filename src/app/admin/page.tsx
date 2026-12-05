@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BatchEditor, PdfUploadForm, QuizEditor } from "@/components/admin/AdminForms";
+import { BatchEditor, PdfUploadForm, PyqUploadForm, QuizEditor } from "@/components/admin/AdminForms";
 import { isExamCategory, type LiveBatch } from "@/data/academy-resources";
 import { requireTeacher } from "@/lib/supabase/server";
 import { signOut } from "./actions";
@@ -14,6 +14,8 @@ export default async function AdminPage() {
     .select("id,batch_name,target_exam,timing,zoom_info,fee,is_active,syllabus_mr,syllabus_en").order("batch_name").order("id");
   const batches: LiveBatch[] = (data ?? []).filter((batch) => isExamCategory(batch.target_exam));
 
+  const { data: papers } = await client.from("pyq_papers").select("id,title_en,title_mr").order("exam_year", { ascending: false }).order("title_en");
+
   return (
     <div className="shell py-9 sm:py-12">
       <header className="mb-7 flex flex-wrap items-center justify-between gap-4">
@@ -26,6 +28,10 @@ export default async function AdminPage() {
             <h2 id="upload-pdf" className="mb-4 text-2xl font-medium">Upload study material</h2>
             <PdfUploadForm />
           </section>
+          <details className={panel}>
+            <summary className="cursor-pointer text-2xl font-medium">PYQ PDFs / मागील प्रश्नपत्रिका</summary>
+            <div className="mt-4"><PyqUploadForm papers={papers ?? []} /></div>
+          </details>
           <section aria-labelledby="live-batches-admin" className={panel}>
             <h2 id="live-batches-admin" className="mb-4 text-2xl font-medium">Manage live batches</h2>
             {error && <p role="alert" className="mb-4 text-sm text-error">Live batches could not be loaded.</p>}

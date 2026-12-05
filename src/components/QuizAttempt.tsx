@@ -1,12 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Clock3 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { calculateScore, secondsRemaining, type Quiz } from "@/data/academy-resources";
 import { resourceCopy } from "@/data/resource-copy";
 
-export default function QuizAttempt({ quiz, deadline, onExit }: { quiz: Quiz; deadline: number; onExit: () => void }) {
+export default function QuizAttempt({ quiz, deadline, onExit, examMode }: {
+  quiz: Pick<Quiz, "title" | "questions_json">;
+  deadline: number;
+  onExit: () => void;
+  examMode?: { pointsPerQuestion: number; resultAction: ReactNode; backLabel: string };
+}) {
   const { lang } = useLanguage();
   const copy = resourceCopy[lang];
   const { questions, duration_minutes } = quiz.questions_json;
@@ -16,6 +21,11 @@ export default function QuizAttempt({ quiz, deadline, onExit }: { quiz: Quiz; de
   const [finished, setFinished] = useState<"submitted" | "expired" | null>(null);
   const resultHeading = useRef<HTMLHeadingElement>(null);
   const question = questions[index];
+  const [marked, setMarked] = useState<Record<number, boolean>>({});
+  const mr = lang === "mr";
+  const answered = Object.keys(answers).length;
+  const correct = calculateScore(questions, answers);
+  const accuracy = answered ? Math.round(correct * 100 / answered) : 0;
 
   useEffect(() => {
     if (finished) {
@@ -56,7 +66,15 @@ export default function QuizAttempt({ quiz, deadline, onExit }: { quiz: Quiz; de
               <h2 id="quiz-results" ref={resultHeading} tabIndex={-1} className="text-2xl font-semibold">{copy.result}</h2>
               <p className="mt-3 text-xl text-highlight">{copy.score(calculateScore(questions, answers), questions.length)}</p>
               {finished === "expired" && <p className="mt-2 text-muted">{copy.expired}</p>}
-              <button type="button" onClick={onExit} className="button button-outline mt-4">{copy.back}</button>
+              {examMode && (
+                <p className="mt-2 text-muted">
+                  {mr ? "सराव गुण" : "Practice marks"} {correct * examMode.pointsPerQuestion}/{questions.length * examMode.pointsPerQuestion} · {mr ? "अचूकता" : "Accuracy"} {accuracy}% · {copy.answered(answered, questions.length)}
+                </p>
+              )}
+              <div className="mt-4 flex flex-wrap gap-2">
+                <button type="button" onClick={onExit} className="button button-outline">{examMode?.backLabel ?? copy.back}</button>
+                {examMode?.resultAction}
+              </div>
             </div>
             <h3 className="mt-7 mb-3 text-xl font-semibold">{copy.review}</h3>
             <ol className="grid gap-3">
@@ -79,6 +97,19 @@ export default function QuizAttempt({ quiz, deadline, onExit }: { quiz: Quiz; de
                 {copy.time} <span role="timer" className="font-semibold tabular-nums">{timer}</span>
               </span>
             </div>
+            {examMode && (
+              <section className="mt-5 space-y-2" aria-label={mr ? "प्रश्न निवड" : "Question palette"}>
+                <p className="text-sm text-muted">{mr ? "✓ उत्तर दिले · ○ बाकी · ★ पुनरावलोकन" : "✓ Answered · ○ Unanswered · ★ Marked for review"}</p>
+                <div className="flex flex-wrap gap-2">
+                  {questions.map((_, position) => {
+                    const state = marked[position] ? "★" : answers[position] !== undefined ? "✓" : "○";
+                    const status = marked[position] ? (mr ? "पुनरावलोकन" : "Marked for review") : answers[position] !== undefined ? (mr ? "उत्तर दिले" : "Answered") : (mr ? "बाकी" : "Unanswered");
+                    return <button key={position} type="button" aria-current={position === index ? "step" : undefined} aria-label={`${copy.progress(position + 1, questions.length)} · ${status}`} className="min-h-11 rounded-lg border border-line px-3 aria-[current=step]:bg-tint-strong" onClick={() => setIndex(position)}>{position + 1} {state}</button>;
+                  })}
+                </div>
+                <button type="button" aria-pressed={Boolean(marked[index])} className="button button-outline" onClick={() => setMarked({ ...marked, [index]: !marked[index] })}>{mr ? "पुनरावलोकनासाठी चिन्हांकित करा" : "Mark for review"}</button>
+              </section>
+            )}
             <form onSubmit={(event) => {
               event.preventDefault();
               setFinished(Date.now() >= deadline ? "expired" : "submitted");

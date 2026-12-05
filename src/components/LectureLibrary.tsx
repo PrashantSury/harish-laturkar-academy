@@ -4,15 +4,18 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ListVideo, Play, Search } from "lucide-react";
+import { Play, Search } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { youtubeUrl } from "@/data/content";
 import { lectureCopy } from "@/data/lecture-copy";
-import { getLectureFilters, normalizeLectureText, type Exam, type Lecture, type LecturePlaylist, type Subject } from "@/data/lectures";
+import { getLectureFilters, normalizeLectureText, type Exam, type Lecture, type Subject } from "@/data/lectures";
+
+import PlaylistHub from "./PlaylistHub";
+import { playlistClasses, type Playlist } from "@/data/playlist";
 
 type LibraryProps = {
   lectures: Lecture[] | null;
-  playlists: LecturePlaylist[] | null;
+  playlists: Playlist[] | null;
 };
 
 type FilterOptions<T extends string> = Record<T, string>;
@@ -49,12 +52,13 @@ function FilterGroup<T extends string>({
 export function LectureLibraryWithFilters(props: LibraryProps) {
   const params = useSearchParams();
   const { exam, subject } = getLectureFilters(params.get("exam"), params.get("subject"));
-  return <LectureLibrary key={`${exam}:${subject}`} {...props} initialExam={exam} initialSubject={subject} />;
+  const playlistClass = playlistClasses.find((key) => key === params.get("class")) ?? "";
+  return <LectureLibrary key={`${exam}:${subject}:${playlistClass}`} {...props} initialExam={exam} initialSubject={subject} playlistClass={playlistClass} />;
 }
 
 export default function LectureLibrary({
-  lectures, playlists, initialExam = "all", initialSubject = "all",
-}: LibraryProps & { initialExam?: Exam | "all"; initialSubject?: Subject | "all" }) {
+  lectures, playlists, initialExam = "all", initialSubject = "all", playlistClass = "",
+}: LibraryProps & { initialExam?: Exam | "all"; initialSubject?: Subject | "all"; playlistClass?: string }) {
   const { lang } = useLanguage();
   const copy = lectureCopy[lang];
   const [query, setQuery] = useState("");
@@ -85,6 +89,7 @@ export default function LectureLibrary({
       </header>
 
       <div className="shell space-y-12 py-9 sm:py-12">
+        {playlists && <PlaylistHub playlists={playlists} initialClass={playlistClass} />}
         {matches ? (
           <section aria-label={copy.search}>
             <div className="space-y-5 rounded-xl border border-line bg-card p-4 sm:p-6">
@@ -141,26 +146,7 @@ export default function LectureLibrary({
           </div>
         )}
 
-        {playlists === null || playlists.length > 0 ? (
-          <section aria-labelledby="lecture-playlists">
-            <h2 id="lecture-playlists" className="mb-4 text-2xl font-medium">{copy.playlists}</h2>
-            {playlists ? (
-              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {playlists.map((playlist) => (
-                  <li key={playlist.id}>
-                    <a href={`https://www.youtube.com/playlist?list=${playlist.id}`} className="flex h-full gap-3 rounded-xl border border-line bg-card p-4 hover:border-line-strong">
-                      <ListVideo className="mt-0.5 shrink-0 text-highlight" size={23} aria-hidden="true" />
-                      <span className="min-w-0 font-semibold wrap-break-word text-foreground">
-                        {playlist.title}
-                        <span className="mt-1 block text-sm font-normal text-muted">{copy.playlistCount(playlist.videoCount)}</span>
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            ) : <p className="text-muted">{copy.playlistsUnavailable}</p>}
-          </section>
-        ) : null}
+
       </div>
     </>
   );

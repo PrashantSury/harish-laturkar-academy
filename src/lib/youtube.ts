@@ -15,14 +15,14 @@ type Video = {
   snippet: Snippet;
   status: { privacyStatus: string; embeddable: boolean };
 };
-type Playlist = { id: string; snippet: { title: string }; contentDetails: { itemCount: number } };
+type Playlist = { id: string; snippet: { title: string; description?: string; thumbnails?: { medium?: { url: string }; default?: { url: string } } }; contentDetails: { itemCount: number } };
 type ApiPage<T> = { items?: T[]; nextPageToken?: string };
 
 export function hasYouTubeKey(): boolean {
   return Boolean(process.env.YOUTUBE_API_KEY?.trim());
 }
 
-async function request<T>(resource: string, params: Record<string, string>): Promise<ApiPage<T>> {
+export async function request<T>(resource: string, params: Record<string, string>): Promise<ApiPage<T>> {
   const key = process.env.YOUTUBE_API_KEY?.trim();
   if (!key) throw new Error("YOUTUBE_API_KEY is missing");
 
@@ -103,11 +103,11 @@ export async function getLecturePlaylists(): Promise<LecturePlaylist[]> {
       part: "snippet,contentDetails",
       channelId: CHANNEL_ID,
       maxResults: "50",
-      fields: "nextPageToken,items(id,snippet(title),contentDetails(itemCount))",
+      fields: "nextPageToken,items(id,snippet(title,description,thumbnails),contentDetails(itemCount))",
       ...(pageToken ? { pageToken } : {}),
     });
     for (const { id, snippet, contentDetails } of page.items ?? []) {
-      if (PLAYLIST_ID.test(id)) playlists.push({ id, title: snippet.title, videoCount: contentDetails.itemCount });
+      if (PLAYLIST_ID.test(id)) playlists.push({ id, title: snippet.title, videoCount: contentDetails.itemCount, description: snippet.description, thumbnail: snippet.thumbnails?.medium?.url ?? snippet.thumbnails?.default?.url });
     }
     pageToken = page.nextPageToken;
   } while (pageToken);

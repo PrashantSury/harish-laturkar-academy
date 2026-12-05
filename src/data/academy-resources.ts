@@ -67,13 +67,13 @@ function isQuestion(value: unknown): value is Question {
     && isBilingualText(value.explanation, 1500);
 }
 
-export function isQuizContent(value: unknown): value is QuizContent {
+export function isQuizContent(value: unknown, maxQuestions = MAX_QUESTIONS): value is QuizContent {
   return isRecord(value)
     && typeof value.duration_minutes === "number"
     && Number.isInteger(value.duration_minutes)
     && value.duration_minutes > 0 && value.duration_minutes <= MAX_DURATION_MINUTES
     && Array.isArray(value.questions)
-    && value.questions.length > 0 && value.questions.length <= MAX_QUESTIONS
+    && value.questions.length > 0 && value.questions.length <= maxQuestions
     && value.questions.every(isQuestion);
 }
 

@@ -1,12 +1,13 @@
 "use client";
 
+import { useLanguage } from "@/context/LanguageContext";
 import { startTransition, useActionState, useEffect, useRef, useState, type ReactNode } from "react";
-import { addQuiz, saveBatch, signIn, uploadPdf } from "@/app/admin/actions";
+import { attachPaperPdfs, addQuiz, saveBatch, signIn, uploadPdf } from "@/app/admin/actions";
 import { examCategories, examLabels, MAX_DURATION_MINUTES, MAX_QUESTIONS, type ExamCategory, type LiveBatch } from "@/data/academy-resources";
 
 const inputClass = "mt-1 min-h-11 w-full rounded-lg border border-line bg-panel px-3 py-2 text-foreground";
 const labelClass = "block min-w-0 text-sm font-medium text-foreground";
-type Result = { status: "idle" | "success" | "error"; message: string };
+type Result = { status: "idle" | "success" | "error"; message: string; messageMr?: string };
 type Action = (state: Result, data: FormData) => Promise<Result>;
 
 function AdminForm({
@@ -18,6 +19,7 @@ function AdminForm({
   resetOnSuccess?: boolean;
   onReset?: () => void;
 }) {
+  const { lang } = useLanguage();
   const [result, run, pending] = useActionState<Result, FormData>(action, { status: "idle", message: "" });
   const form = useRef<HTMLFormElement>(null);
   const lastReset = useRef<Result>(null);
@@ -39,7 +41,7 @@ function AdminForm({
     }}>
       <fieldset disabled={pending} className="min-w-0 space-y-4">{children}</fieldset>
       <button type="submit" disabled={pending} className="button button-primary disabled:opacity-50">{pending ? "Saving…" : submit}</button>
-      {result.message && <p role={result.status === "error" ? "alert" : "status"} className={result.status === "error" ? "text-sm text-error" : "text-sm text-success"}>{result.message}</p>}
+      {result.message && <p role={result.status === "error" ? "alert" : "status"} className={result.status === "error" ? "text-sm text-error" : "text-sm text-success"}>{lang === "mr" ? result.messageMr ?? result.message : result.message}</p>}
     </form>
   );
 }
@@ -140,6 +142,24 @@ export function BatchEditor({ batch }: { batch?: LiveBatch }) {
       <label className={labelClass}>Syllabus coverage (English)<textarea className={inputClass} name="syllabusEn" rows={3} maxLength={2000} lang="en" defaultValue={batch?.syllabus_en} required /></label>
       <label className={labelClass}>Zoom link or meeting details<textarea className={inputClass} name="zoom" rows={3} maxLength={1000} defaultValue={batch?.zoom_info} /></label>
       <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" name="active" defaultChecked={batch?.is_active ?? true} /> Active batch</label>
+    </AdminForm>
+  );
+}
+export function PyqUploadForm({ papers }: { papers: { id: string; title_en: string; title_mr: string }[] }) {
+  const { lang } = useLanguage();
+  const mr = lang === "mr";
+  if (!papers.length) return <p className="text-muted">{mr ? "प्रश्नपत्रिका उपलब्ध नाहीत." : "No papers available. Apply the PYQ migration first."}</p>;
+  return (
+    <AdminForm action={attachPaperPdfs} submit={mr ? "PDF जतन करा" : "Attach PDFs"} resetOnSuccess>
+      <label className={labelClass}>{mr ? "प्रश्नपत्रिका" : "Paper"}
+        <select name="paperId" className={inputClass} defaultValue="" required>
+          <option value="" disabled>{mr ? "प्रश्नपत्रिका निवडा" : "Choose a paper"}</option>
+          {papers.map((paper) => <option key={paper.id} value={paper.id}>{paper[`title_${lang}`]}</option>)}
+        </select>
+      </label>
+      <label className={labelClass}>{mr ? "प्रश्नपत्रिका PDF" : "Question Paper PDF"}<input className={inputClass} name="question_pdf_url" type="file" accept="application/pdf,.pdf" /></label>
+      <label className={labelClass}>{mr ? "उत्तरतालिका PDF" : "Answer Key PDF"}<input className={inputClass} name="answer_key_pdf_url" type="file" accept="application/pdf,.pdf" /></label>
+      <p className="text-sm text-muted">{mr ? "एका वेळी एकत्रित ४ MB पर्यंत PDF अपलोड करा." : "Upload up to 4 MB total per submission."}</p>
     </AdminForm>
   );
 }
