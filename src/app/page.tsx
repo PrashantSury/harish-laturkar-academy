@@ -45,7 +45,7 @@ export default function HomePage() {
               <a href={getWhatsAppUrl(copy.messages.live)} className="button button-primary px-5">
                 <Video size={19} aria-hidden="true" />{copy.join}
               </a>
-              <a href={youtubeUrl} className="button button-outline px-5">
+              <a href={youtubeUrl} target="_blank" rel="noopener noreferrer" className="button button-outline px-5">
                 <Play size={18} aria-hidden="true" />{copy.watchFree}
               </a>
             </div>
@@ -67,6 +67,10 @@ export default function HomePage() {
       <section id="courses" aria-labelledby="courses-title" className="shell py-14 sm:py-20">
         <h2 id="courses-title" className="text-3xl font-bold tracking-tight sm:text-4xl">{copy.coursesTitle}</h2>
         <p className="mt-3 text-muted">{copy.coursesIntro}</p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <Link href="/syllabus" className="button button-outline">{copy.syllabus}</Link>
+          <Link href="/study-material" className="button button-outline">{copy.studyMaterial}</Link>
+        </div>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {copy.courses.map((course, index) => {
             const { icon: Icon, tone } = courseStyles[index];
@@ -88,11 +92,8 @@ export default function HomePage() {
                     <MessageCircle size={17} aria-hidden="true" />{copy.enquire}
                   </a>
                   <Link href={`/syllabus?exam=${syllabusIds[index]}`} className="button button-outline">{copy.viewSyllabus}</Link>
-                  <Link href={`/pyq?class=${pyqClass[index]}`} className="button button-outline">{lang === "mr" ? "मागील प्रश्नपत्रिका" : "2024–25 Papers"}</Link>
+                  <Link href={`/online-test?class=${pyqClass[index]}#previous-year-papers`} className="button button-outline">{lang === "mr" ? "मागील प्रश्नपत्रिका" : "2024–25 Papers"}</Link>
                   <Link href={`/lectures?class=${playlistClass[index]}#playlists`} className="button button-outline">{lang === "mr" ? "इयत्तेनुसार प्लेलिस्ट" : "Class playlists"}</Link>
-                  <a href={youtubeUrl} className="button button-outline">
-                    <Play size={16} aria-hidden="true" />{copy.watch}
-                  </a>
                 </div>
               </article>
             );

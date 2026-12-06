@@ -1,12 +1,15 @@
 "use client";
 
-import { GraduationCap, MapPin, MessageCircle, Play } from "lucide-react";
+import { GraduationCap, MapPin, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
-import { getNavigation, getWhatsAppUrl, phoneDisplay, youtubeHandle, youtubeUrl } from "@/data/content";
+import { getNavigation, getWhatsAppUrl, phoneDisplay } from "@/data/content";
+
+const quickLinkPaths = new Set(["/#courses", "/lectures", "/live-classes", "/online-test"]);
 
 export default function Footer() {
   const { lang, copy } = useLanguage();
+  const quickLinks = getNavigation(lang).filter(({ href }) => quickLinkPaths.has(href));
   return (
     <footer className="border-t border-line bg-panel text-muted">
       <div className="shell grid gap-10 pt-12 pb-20 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
@@ -20,10 +23,9 @@ export default function Footer() {
         <div>
           <h2 className="font-bold text-foreground">{copy.quickLinks}</h2>
           <ul className="mt-3 grid gap-2 text-sm">
-            {getNavigation(lang).slice(1).map(({ label, href }) => (
+            {quickLinks.map(({ label, href }) => (
               <li key={href}><Link href={href} className="hover:text-foreground hover:underline">{label}</Link></li>
             ))}
-            <li><a href={youtubeUrl} className="inline-flex items-center gap-2 hover:text-foreground hover:underline"><Play size={16} aria-hidden="true" />{youtubeHandle}</a></li>
           </ul>
         </div>
         <div>

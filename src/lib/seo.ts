@@ -24,11 +24,7 @@ export const publicPages = {
   },
   "/online-test": {
     title: "NMMS Maharashtra & MSCE Scholarship Practice Tests",
-    description: "Practise for NMMS Maharashtra and MSCE Scholarship with timed bilingual MCQs and instant explanations. मराठी व इंग्रजी सराव परीक्षा.",
-  },
-  "/pyq": {
-    title: "Maharashtra Scholarship and NMMS Previous Year Papers",
-    description: "Find previous year paper PDFs and bilingual timed practice. शिष्यवृत्ती व NMMS परीक्षेच्या मागील प्रश्नपत्रिका आणि द्विभाषिक सराव.",
+    description: "Practise for NMMS Maharashtra and MSCE Scholarship with timed bilingual quizzes, instant explanations, and previous-year papers. सराव परीक्षा आणि मागील प्रश्नपत्रिका.",
   },
   "/syllabus": {
     title: "2026–27 NMMS & MSCE Scholarship Syllabus and Exam Pattern",

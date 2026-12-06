@@ -13,7 +13,7 @@ export default function PaperSolve({ paper }: { paper: Paper }) {
   const { lang } = useLanguage();
   const copy = paperCopy[lang];
   const [deadline, setDeadline] = useState<number | null>(null);
-  const back = `/pyq?class=${paper.exam_class}`;
+  const back = `/online-test?class=${paper.exam_class}#previous-year-papers`;
   if (deadline !== null) return (
     <QuizAttempt
       quiz={{ title: paper[`title_${lang}`], questions_json: { duration_minutes: paper.duration_minutes, questions: paper.questions_json } }}

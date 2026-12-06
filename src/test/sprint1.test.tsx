@@ -18,14 +18,14 @@ describe("Sprint 1: bilingual UI and funnels", () => {
     expect(screen.getByRole("link", { name: content.en.brand })).toBeInTheDocument();
   });
 
-  it("renders all four exam cards and their inquiry and lecture links", () => {
+  it("renders all four exam cards with inquiry links and without the generic YouTube link", () => {
     render(<LanguageProvider><Home /></LanguageProvider>);
     const cards = screen.getAllByRole("article");
     expect(cards).toHaveLength(4);
     for (const [index, card] of cards.entries()) {
       expect(within(card).getByRole("heading")).toHaveTextContent(content.mr.courses[index].title);
       expect(within(card).getByRole("link", { name: new RegExp(content.mr.enquire) }).getAttribute("href")).toContain("https://wa.me/");
-      expect(within(card).getByRole("link", { name: content.mr.watch })).toHaveAttribute("href", expect.stringContaining("youtube.com"));
+      expect(card.querySelector('a[href*="youtube.com"]')).not.toBeInTheDocument();
     }
   });
 

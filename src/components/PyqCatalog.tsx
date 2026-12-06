@@ -15,14 +15,12 @@ export default function PyqCatalog({ papers, initialClass }: { papers: PaperSumm
   const years = [...new Set(papers?.map((paper) => paper.exam_year))].sort((a, b) => b - a);
   const filtered = papers?.filter((paper) => (!exam || paper.exam_class === exam) && (!year || String(paper.exam_year) === year));
   return (
-    <>
-      <header className="academy-hero border-b border-line">
-        <div className="shell py-12 text-center sm:py-16">
-          <h1 className="text-4xl font-semibold tracking-tight">{copy.heading}</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-muted">{copy.sample}</p>
-        </div>
+    <section id="previous-year-papers" aria-labelledby="papers-heading" className="scroll-mt-24 border-t border-line">
+      <header className="shell pt-8 sm:pt-10">
+        <h2 id="papers-heading" className="text-3xl font-semibold tracking-tight">{copy.heading}</h2>
+        <p className="mt-3 max-w-2xl text-muted">{copy.sample}</p>
       </header>
-      <section className="shell space-y-5 py-8">
+      <div className="shell space-y-5 pt-5 pb-8 sm:pb-10">
         <div className="grid gap-3 sm:grid-cols-2">
           <label>{copy.exam}
             <select className="mt-1 block min-h-11 w-full rounded-lg border border-line bg-panel px-3" value={exam} onChange={(event) => setExam(event.target.value)}>
@@ -42,7 +40,7 @@ export default function PyqCatalog({ papers, initialClass }: { papers: PaperSumm
           {filtered?.map((paper) => (
             <li key={paper.id} className="flex flex-col gap-3 rounded-xl border border-line bg-card p-5">
               <span className="w-fit rounded-full border border-line px-2 py-1 text-sm text-highlight">{paper.exam_year}</span>
-              <h2 className="text-xl font-semibold">{paper[`title_${lang}`]}</h2>
+              <h3 className="text-xl font-semibold">{paper[`title_${lang}`]}</h3>
               <p className="text-sm text-muted">{paper.total_marks} {copy.marks} · {paper.duration_minutes} {copy.duration}</p>
               <div className="mt-auto flex flex-wrap gap-2">
                 {paper.has_questions && <Link href={`/pyq/${paper.id}/solve`} className="button button-primary">{copy.solve}</Link>}
@@ -52,7 +50,7 @@ export default function PyqCatalog({ papers, initialClass }: { papers: PaperSumm
             </li>
           ))}
         </ul>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

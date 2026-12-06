@@ -18,6 +18,8 @@ test("filters papers, marks a question for review, and prints the answer key", a
     window.print = () => { document.body.dataset.printed = "yes"; };
   });
   await page.goto("/pyq?class=nmms");
+  await expect(page).toHaveURL(/\/online-test\?class=nmms#previous-year-papers$/);
+  await expect(page.getByRole("heading", { name: "ऑनलाइन सराव परीक्षा", exact: true })).toBeVisible();
   await expect(page.getByLabel("इयत्ता / परीक्षा")).toHaveValue("nmms");
   await page.getByLabel("वर्ष").selectOption("2024");
   await expect(page.getByRole("link", { name: "सराव सोडवा" })).toHaveCount(0);

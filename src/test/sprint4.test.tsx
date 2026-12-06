@@ -110,14 +110,14 @@ describe("Sprint 4: enrollment and SEO", () => {
     vi.stubEnv("YOUTUBE_API_KEY", "test-only-key");
     backend.getLatestLectures.mockResolvedValue([{ id: "aaaaaaaaaaa" }]);
     const urls = (await sitemap()).map(({ url }) => url);
-    expect(urls).toEqual(["/", "/lectures", "/study-material", "/online-test", "/pyq", "/syllabus", "/live-classes", "/lectures/aaaaaaaaaaa"].map((path) => new URL(path, process.env.SITE_URL).href));
+    expect(urls).toEqual(["/", "/lectures", "/study-material", "/online-test", "/syllabus", "/live-classes", "/lectures/aaaaaaaaaaa"].map((path) => new URL(path, process.env.SITE_URL).href));
     expect(robots()).toMatchObject({ rules: { disallow: expect.arrayContaining(["/admin"]) }, sitemap: "https://academy.example.test/sitemap.xml" });
   });
 
   it("blocks preview indexing and degrades without a domain or YouTube", async () => {
     vi.stubEnv("YOUTUBE_API_KEY", "test-only-key");
     backend.getLatestLectures.mockRejectedValue(new Error("YouTube unavailable"));
-    expect(await sitemap()).toHaveLength(7);
+    expect(await sitemap()).toHaveLength(6);
     vi.stubEnv("VERCEL_ENV", "preview");
     expect(await sitemap()).toEqual([]);
     expect(robots()).toEqual({ rules: { userAgent: "*", disallow: "/" } });

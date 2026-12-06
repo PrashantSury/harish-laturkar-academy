@@ -186,7 +186,7 @@ export async function attachPaperPdfs(_previous: ActionResult, form: FormData): 
       return feedback("error", "Could not attach the PDFs to the paper.", "प्रश्नपत्रिकेला PDF जोडता आले नाहीत.");
     }
   }
-  revalidatePath("/pyq");
+  revalidatePath("/online-test");
   revalidatePath(`/pyq/${id}/solve`);
   return feedback("success", "The PDF attachments were saved.", "PDF जतन झाले.");
 }

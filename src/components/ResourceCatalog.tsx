@@ -5,17 +5,19 @@ import { Download, FileText } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { examCategories, examLabels, type ExamCategory, type Quiz, type StudyMaterial } from "@/data/academy-resources";
 import { resourceCopy } from "@/data/resource-copy";
+import { paperCopy } from "@/data/pyq";
 import QuizAttempt from "./QuizAttempt";
 
 type Resource = { exam_category: ExamCategory };
 
 function Catalog<T extends Resource>({
-  title, intro, resources, empty, children,
+  title, intro, resources, empty, headerAction, children,
 }: {
   title: string;
   intro: string;
   resources: T[] | null;
   empty: string;
+  headerAction?: ReactNode;
   children: (items: T[]) => ReactNode;
 }) {
   const { lang } = useLanguage();
@@ -29,6 +31,7 @@ function Catalog<T extends Resource>({
         <div className="shell py-12 text-center sm:py-16">
           <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
           <p className="mt-4 text-lg text-muted">{intro}</p>
+          {headerAction}
         </div>
       </header>
       <div className="shell py-8 sm:py-10">
@@ -77,26 +80,30 @@ export function StudyVault({ materials }: { materials: StudyMaterial[] | null })
   );
 }
 
-export function PracticeCatalog({ quizzes }: { quizzes: Quiz[] | null }) {
+export function PracticeCatalog({ quizzes, children }: { quizzes: Quiz[] | null; children?: ReactNode }) {
   const { lang } = useLanguage();
   const copy = resourceCopy[lang];
   const [selected, setSelected] = useState<{ quiz: Quiz; deadline: number } | null>(null);
   if (selected) return <QuizAttempt key={selected.quiz.id} quiz={selected.quiz} deadline={selected.deadline} onExit={() => setSelected(null)} />;
 
   return (
-    <Catalog title={copy.quizzes} intro={copy.quizIntro} resources={quizzes} empty={copy.noQuizzes}>
-      {(items) => (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((quiz) => (
-            <li key={quiz.id} className="flex flex-col gap-3 rounded-xl border border-line bg-card p-5">
-              <p className="text-sm text-highlight">{examLabels[lang][quiz.exam_category]}</p>
-              <h2 className="text-lg font-semibold wrap-break-word">{quiz.title}</h2>
-              <p className="text-sm text-muted">{copy.duration(quiz.questions_json.questions.length, quiz.questions_json.duration_minutes)}</p>
-              <button type="button" onClick={() => setSelected({ quiz, deadline: Date.now() + quiz.questions_json.duration_minutes * 60_000 })} className="button button-primary mt-auto self-start">{copy.start}</button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </Catalog>
+    <>
+      <Catalog title={copy.quizzes} intro={copy.quizIntro} resources={quizzes} empty={copy.noQuizzes}
+        headerAction={children && <a href="#previous-year-papers" className="button button-outline mt-5">{paperCopy[lang].heading}</a>}>
+        {(items) => (
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {items.map((quiz) => (
+              <li key={quiz.id} className="flex flex-col gap-3 rounded-xl border border-line bg-card p-5">
+                <p className="text-sm text-highlight">{examLabels[lang][quiz.exam_category]}</p>
+                <h2 className="text-lg font-semibold wrap-break-word">{quiz.title}</h2>
+                <p className="text-sm text-muted">{copy.duration(quiz.questions_json.questions.length, quiz.questions_json.duration_minutes)}</p>
+                <button type="button" onClick={() => setSelected({ quiz, deadline: Date.now() + quiz.questions_json.duration_minutes * 60_000 })} className="button button-primary mt-auto self-start">{copy.start}</button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Catalog>
+      {children}
+    </>
   );
 }

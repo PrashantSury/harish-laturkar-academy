@@ -12,7 +12,7 @@ export default function Navbar() {
   const { lang, toggleLang, copy } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
-  const links = getNavigation(lang);
+  const links = getNavigation(lang).filter(({ href }) => href !== "/syllabus" && href !== "/study-material");
 
   useEffect(() => {
     if (!menuOpen) return;

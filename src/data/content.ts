@@ -13,7 +13,8 @@ type AcademyContent = {
   brand: string;
   author: string;
   tagline: string;
-  nav: [string, string, string, string, string];
+  nav: [string, string, string, string];
+  studyMaterial: string;
   navigation: string;
   openMenu: string;
   closeMenu: string;
@@ -32,7 +33,6 @@ type AcademyContent = {
   courses: [Course, Course, Course, Course];
   subjects: [string, string, string, string];
   enquire: string;
-  watch: string;
   parentTitle: string;
   parentCopy: string;
   whatsapp: string;
@@ -62,7 +62,8 @@ export const content: Record<Language, AcademyContent> = {
     brand: "हरीश लातूरकर अकॅडमी",
     author: "हरीश शिंदे लातूरकर",
     tagline: "महाराष्ट्र शिष्यवृत्ती आणि NMMS परीक्षांसाठी मराठीतून मार्गदर्शन.",
-    nav: ["मुख्यपृष्ठ", "अभ्यासक्रम", "अभ्यास साहित्य", "लाईव्ह वर्ग", "सराव परीक्षा"],
+    nav: ["मुख्यपृष्ठ", "अभ्यासक्रम", "लाईव्ह वर्ग", "सराव परीक्षा"],
+    studyMaterial: "अभ्यास साहित्य",
     navigation: "मुख्य नेव्हिगेशन",
     openMenu: "मेनू उघडा",
     closeMenu: "मेनू बंद करा",
@@ -86,7 +87,6 @@ export const content: Record<Language, AcademyContent> = {
     ],
     subjects: ["गणित", "बुद्धिमत्ता", "विज्ञान", "सामाजिक शास्त्र"],
     enquire: "चौकशी करा",
-    watch: "व्याख्याने पाहा",
     parentTitle: "तुमच्या मुलासाठी योग्य बॅच शोधत आहात?",
     parentCopy: "बॅचच्या वेळा आणि मोफत प्रात्यक्षिक वर्गाची माहिती WhatsApp वर विचारा.",
     whatsapp: "WhatsApp वर चौकशी करा",
@@ -104,7 +104,8 @@ export const content: Record<Language, AcademyContent> = {
     brand: "Harish Laturkar Academy",
     author: "Harish Shinde Laturkar",
     tagline: "Marathi-medium preparation for Maharashtra Scholarship and NMMS exams.",
-    nav: ["Home", "Courses", "Study Material", "Live Classes", "Practice Test"],
+    nav: ["Home", "Courses", "Live Classes", "Practice Test"],
+    studyMaterial: "Study Material",
     navigation: "Main navigation",
     openMenu: "Open menu",
     closeMenu: "Close menu",
@@ -128,7 +129,6 @@ export const content: Record<Language, AcademyContent> = {
     ],
     subjects: ["Mathematics", "Reasoning", "Science", "Social Science"],
     enquire: "Enquire Now",
-    watch: "Watch Lectures",
     parentTitle: "Looking for the right batch for your child?",
     parentCopy: "Ask us on WhatsApp about batch timings and a free demo class.",
     whatsapp: "Enquire on WhatsApp",
@@ -150,10 +150,9 @@ export function getNavigation(lang: Language) {
     { label: nav[0], href: "/#home" },
     { label: nav[1], href: "/#courses" },
     { label: content[lang].syllabus, href: "/syllabus" },
-    { label: lang === "mr" ? "मागील प्रश्नपत्रिका (PYQ)" : "2024–25 Papers", href: "/pyq" },
     { label: lectureCopy[lang].nav, href: "/lectures" },
-    { label: nav[2], href: "/study-material" },
-    { label: nav[3], href: "/live-classes" },
-    { label: nav[4], href: "/online-test" },
+    { label: content[lang].studyMaterial, href: "/study-material" },
+    { label: nav[2], href: "/live-classes" },
+    { label: nav[3], href: "/online-test" },
   ];
 }

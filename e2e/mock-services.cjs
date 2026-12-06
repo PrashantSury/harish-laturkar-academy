@@ -30,9 +30,11 @@ async function supabase(url, input, init) {
     case "/rest/v1/pyq_papers": {
       const paper = { id: "11111111-2222-4333-8444-555555555555", exam_class: "nmms", exam_year: 2025,
         paper_number: "Paper 1 (MAT / Marathi-Math)", title_en: "NMMS practice paper", title_mr: "NMMS सराव पेपर",
-        duration_minutes: 90, total_marks: 90, question_pdf_url: null, answer_key_pdf_url: null,
+        duration_minutes: 90, total_marks: 90, question_pdf_url: null, answer_key_pdf_url: null, has_questions: true,
         questions_json: fixture.quiz.questions_json.questions };
-      return Response.json(url.searchParams.has("id") ? paper : [paper]);
+      const archivePaper = { ...paper, id: "11111111-2222-4333-8444-555555555556", exam_year: 2024,
+        has_questions: false, questions_json: [] };
+      return Response.json(url.searchParams.has("id") ? paper : [paper, archivePaper]);
     }
     case "/rest/v1/quizzes":
       return Response.json([fixture.quiz]);

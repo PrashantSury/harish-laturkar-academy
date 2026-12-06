@@ -18,7 +18,7 @@ export default function PaperPrint({ paper, kind, autoPrint }: { paper: Paper; k
   return (
     <article className="pyq-print shell py-8" lang={lang}>
       <div className="mb-6 flex flex-wrap gap-3 print:hidden">
-        <Link className="button button-outline" href={`/pyq?class=${paper.exam_class}`}>{copy.back}</Link>
+        <Link className="button button-outline" href={`/online-test?class=${paper.exam_class}#previous-year-papers`}>{copy.back}</Link>
         <button className="button button-primary" type="button" onClick={() => void printPaper(paper, kind, lang)}>{copy.print}</button>
       </div>
       <header className="border-b border-line pb-5">
